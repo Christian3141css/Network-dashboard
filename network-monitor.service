@@ -1,0 +1,30 @@
+# Network Monitor systemd service file
+#
+# Installation:
+# 1. Edit WorkingDirectory and ExecStart paths to match your installation
+# 2. Copy to systemd: sudo cp network-monitor.service /etc/systemd/system/
+# 3. Reload: sudo systemctl daemon-reload
+# 4. Enable: sudo systemctl enable network-monitor
+# 5. Start: sudo systemctl start network-monitor
+# 6. Check status: sudo systemctl status network-monitor
+
+[Unit]
+Description=Network Monitor API Backend
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/pi/network-monitor/backend
+Environment="PATH=/home/pi/network-monitor/backend/venv/bin"
+ExecStart=/home/pi/network-monitor/backend/venv/bin/python3 run.py
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=network-monitor
+
+[Install]
+WantedBy=multi-user.target
